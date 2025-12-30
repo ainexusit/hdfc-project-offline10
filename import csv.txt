@@ -1,0 +1,44 @@
+import csv
+
+with open("temp.csv") as fp:
+    r =  csv.DictReader(fp)
+    product_key = []
+    for row in r:
+        if row['product']=='Keyboard':
+            product_key.append(row)
+
+for prd in product_key:
+    print(prd)
+
+
+import csv
+
+
+with open("emptemp1.csv","w") as fp:
+    w = csv.writer(fp)
+    w.writerows([['id','name','city'],[101,'Keshav','Pune'],
+                 [102,'Amit','Mumbai'],
+                 [103,'Sumit','Pune']
+                 ])
+
+
+import json
+empdata = {"id":101,
+           'name':'keshav',
+           'city':'pune',
+           'ismarried':True,
+           'isper':None
+           }
+
+with open("emp.json","w") as fp:
+    json.dump(empdata,fp,indent=4)
+
+
+
+
+
+
+
+
+
+
